@@ -17,7 +17,7 @@
     <div class="container header-inner">
       <a class="brand" href="../">
         <span>Memocampus</span>
-        <span class="brand-version">v0.8.0 準備中</span>
+        <span class="brand-version">v0.2.0 準備中</span>
       </a>
       <nav class="site-nav" aria-label="メインナビゲーション">
         <a href="../">トップ</a>
@@ -32,8 +32,8 @@
     <header class="doc-header">
       <h1>Memocampus プライバシーポリシー</h1>
       <p class="doc-meta">
-        対象製品：Memocampus（予定バージョン v0.8.0 ／ Chrome拡張機能 ID：<code>cdklofjfcjagkaclekmicliailmlnfla</code>）<br>
-        最終更新日：2026年11月25日（Chrome Web Store 申請準備版）
+        対象製品：Memocampus（v0.1.0 公開中 ／ v0.2.0 リリース準備中 ／ Chrome拡張機能 ID：<code>cdklofjfcjagkaclekmicliailmlnfla</code>）<br>
+        最終更新日：2026年12月12日（v0.2.0 仕様反映版）
       </p>
     </header>
 
@@ -64,11 +64,11 @@
         </p>
         <ul>
           <li>Memocampus Google Chrome 拡張機能（拡張機能 ID：<code>cdklofjfcjagkaclekmicliailmlnfla</code>）</li>
-          <li>Windows 向けローカルコンポーネント（Native Messaging Host、トレイ常駐補助、読み取り専用 MCP サーバー <code>memocampus-mcp</code>）</li>
+          <li>Windows 向けローカルコンポーネント（Native Messaging Host、Windows Tray アプリ、読み取り専用 MCP サーバー <code>memocampus-mcp</code>）</li>
           <li>本公式サイト（<code>https://memocampus.github.io/</code>）</li>
         </ul>
         <p>
-          Memocampus v0.8.0 は現在 Chrome Web Store への審査申請準備中です。最終更新日は本ページ上部に記載のとおりです。
+          現在 Memocampus v0.1.0 を公開しており、v0.2.0（Phase 2）はリリース準備中です。本ポリシーは v0.2.0 の製品仕様を反映しています。最終更新日は本ページ上部に記載のとおりです。
         </p>
       </section>
 
@@ -115,8 +115,8 @@
               </tr>
               <tr>
                 <td>ユーザー入力・設定データ</td>
-                <td>画像タグ（ローカル専用）、検索キーワード・日付フィルタ、Privacy Gate ルールおよびインポートしたCSVルール、カスタムVault保存先パス、Recovery Spell、バックアップ用パスワード（保存されません）</td>
-                <td>利用者がUI上で入力・設定した内容です。バックアップ用パスワードは暗号化処理にのみ使用し、保存しません。</td>
+                <td>画像タグ（ローカル専用）、検索キーワード・日付フィルタ、Privacy Gate ルールおよびインポートしたCSVルール、Chrome Profile 別 Active Vault 設定および Profile 識別子（<code>profileScope</code>）、MCP Instance 設定・固定 Vault Target、カスタムVault保存先パス、Recovery Spell、バックアップ用パスワード（保存されません）</td>
+                <td>利用者がUIやTray上で入力・設定した内容です。<code>profileScope</code> は同一ユーザー内の Chrome Profile ごとに設定を分離するための識別子であり、認証情報ではありません。バックアップ用パスワードは暗号化処理にのみ使用し、保存しません。</td>
               </tr>
             </tbody>
           </table>
@@ -126,7 +126,7 @@
       <section id="recording-scope">
         <h2>3. 記録開始と対象範囲</h2>
         <ul>
-          <li><strong>明示的な初回記録開始：</strong>インストール直後に自動記録が開始されることはありません。利用者がVaultを作成または選択し、初期設定から明示的に記録開始を実行するまで自動記録は行われません。また、記録開始時刻以前に開始されたナビゲーションは遡って記録されません。</li>
+          <li><strong>明示的な初回記録開始：</strong>インストール直後に自動記録が開始されることはありません。各 Chrome Profile において利用者がVaultを作成または選択し、初期設定から明示的に記録開始を実行するまで自動記録は行われません。Active Vault および記録開始状態は Chrome Profile ごとに独立して管理され、開始時刻以前に開始されたナビゲーションは遡って記録されません。</li>
           <li><strong>自動記録の対象外：</strong><code>http://</code> および <code>https://</code> 以外のスキーム（<code>chrome://</code>、<code>about:</code>、<code>file://</code>、<code>chrome-extension://</code> 等）、シークレット（Incognito）ウィンドウ、サブフレーム（iframe）、プリレンダリング中のページ、および SPA の <code>pushState</code> / <code>replaceState</code> 遷移は自動訪問記録の対象外です。</li>
           <li><strong>Privacy Gate による制御：</strong>自動記録およびタブスナップショットは、キュー投入前・送信前・Native Host 保存前の各段階で Privacy Gate により判定されます。ポリシーが未初期化・破損・読込不能な場合はフェイルクローズ動作となり、新規の自動記録を停止してツールバーに警告を表示します。</li>
           <li><strong>保存に失敗する場合：</strong>Native Messaging Host へ接続できない場合、非対応のURLやファイル形式、サイズ上限超過、シークレットタブでの制限、ディスク容量・アクセス権エラー、ポリシー読込エラー等により、記録または保存が失敗する場合があります。</li>
@@ -136,19 +136,19 @@
       <section id="storage-encryption">
         <h2>4. 保存場所と暗号化</h2>
         <ul>
-          <li><strong>ローカルVault：</strong>データは利用者のPC上の単一 SQLite ファイル（ローカルVault）に保存されます。<code>%LOCALAPPDATA%\Memocampus\memocampus.sqlite3</code> は初期設定時の既定候補パスであり、インストールや起動によって利用者の同意なく自動作成されることはありません。Vault は利用者が明示的に作成または既存ファイルを選択したときにのみ利用可能となり、設定済みの Vault ファイルが見つからない場合でも自動的に再作成は行いません。</li>
+          <li><strong>ローカルVault：</strong>データは利用者のPC上の単一 SQLite ファイル（ローカルVault）に保存されます。<code>%LOCALAPPDATA%\Memocampus\memocampus.sqlite3</code> は初期設定時の既定候補パスであり、インストールや起動によって利用者の同意なく自動作成されることはありません。Active Vault の選択は Chrome Profile ごとに独立して管理され（Profile 間で共有されません）、1つの Vault ファイルを複数 Profile で同時に使用することはできません。Vault は利用者が明示的に作成または既存ファイルを選択したときにのみ利用可能となり、設定済みの Vault ファイルが見つからない場合でも自動的に再作成は行いません。</li>
           <li><strong>保存先の選択と制限：</strong>利用者はローカルフォルダを保存先に選択できます。ネットワークパス（UNC）・ネットワークドライブ・光学ドライブ・RAMディスク・実行ファイル配置フォルダは選択できません。OneDrive・Dropbox・Google Drive 等のクラウド同期フォルダ、リムーバブルドライブ、NTFS / ReFS 以外のファイルシステムは警告のうえ利用者の明示的な承認が必要です。</li>
           <li><strong>SQLCipher 4 による暗号化：</strong>新規作成される暗号化Vault（既定）は SQLCipher 4 によりデータベース全体（閲覧履歴・メタデータ・画像・サムネイル・タグ・MHTMLページ）を暗号化します。一時作業領域もメモリ上（<code>PRAGMA temp_store = MEMORY</code>）で処理されます。</li>
           <li><strong>Windows DPAPI と Recovery Spell：</strong>暗号化Vaultの鍵は、OS の暗号論的乱数から生成される43文字の「Recovery Spell（ふっかつのじゅもん）」とVault固有のソルトから HKDF-SHA256 により導出されます。Recovery Spell は作成時に一度だけ表示され、確認入力が完了するまで保存されません。日常利用では Windows DPAPI（ユーザー保護）で暗号化した鍵キャッシュ（<code>%LOCALAPPDATA%\Memocampus\keys\</code> 配下）を用いることで、毎回入力せずにVaultを開けます。</li>
-          <li><strong>暗号化の対象外と限界：</strong>平文モード（plain）を選択したVault、設定・ポリシーファイル（<code>config.json</code>、<code>policy.json</code>、<code>domain-approvals.json</code>）、URLやタイトルを含まない起動ログ、および Native Host へ送信待機中の一時キュー（<code>chrome.storage.local</code>）は SQLCipher の暗号化対象外です。<strong>暗号化は保存ファイルへの不正閲覧リスクを低減するものであり、同一 Windows ユーザー権限で動作するマルウェア、ロック解除された端末への直接アクセス、Recovery Spell の漏えい等、すべての脅威を防ぐものではありません。</strong></li>
-          <li><strong>バックアップと復元：</strong>通常バックアップ（暗号化Vaultの場合は Recovery Spell 検証を要する <code>.mcbackup</code>）およびパスワード保護バックアップ（Argon2id + XChaCha20-Poly1305）を作成できます。復元時は既存Vaultを上書きせず常に新しいVaultファイルを作成し、復元直後のMCP公開状態は未承認（<code>pending</code>）となります。</li>
+          <li><strong>暗号化の対象外と限界：</strong>平文モード（plain）を選択したVault、設定・ポリシー・承認管理ファイル（<code>profiles/</code> 配下の Chrome Profile 別設定、<code>policy.json</code>、<code>domain-approvals.json</code>、<code>mcp-publications.json</code>、<code>tray-settings.json</code>、Instance 別 HTTP Bearer Token ファイル等）、URLやタイトルを含まない起動ログ、および Native Host へ送信待機中の一時キュー（<code>chrome.storage.local</code>）は SQLCipher の暗号化対象外です。<strong>暗号化は保存ファイルへの不正閲覧リスクを低減するものであり、同一 Windows ユーザー権限で動作するマルウェア（Token ファイルや設定ファイルの読み取りを含みます）、ロック解除された端末への直接アクセス、Recovery Spell の漏えい等、すべての脅威を防ぐものではありません。</strong></li>
+          <li><strong>バックアップと復元：</strong>通常バックアップ（暗号化Vaultの場合は Recovery Spell 検証を要する <code>.mcbackup</code>）およびパスワード保護バックアップ（Argon2id + XChaCha20-Poly1305）を作成できます。復元時は既存Vaultを上書きせず常に新しいVaultファイルを作成し、復元されたVaultが自動的に MCP に公開されることはありません（利用するには MCP Instance で固定 Vault Target を設定し、明示的に公開承認する必要があります）。</li>
         </ul>
       </section>
 
       <section id="privacy-gate">
         <h2>5. Privacy Gate（NeverSave と SaveButNoMcp）</h2>
         <p>
-          Memocampus では、URL 単位でデータの記録と MCP 公開範囲を制御するため、役割の異なる2つの区分を提供しています。
+          Memocampus では、URL 単位でデータの記録と MCP 公開範囲を制御するため、役割の異なる2つの区分を提供しています。これらのルール（<code>policy.json</code>）は、同一 Windows ユーザー内の Chrome Profile 間で共通して適用されます。
         </p>
         <h3>NeverSave（Blind Zone）</h3>
         <ul>
@@ -171,7 +171,7 @@
           ローカル Vault へのデータ保存と、MCP（Model Context Protocol）経由で外部 AI サービスへ情報が渡る挙動は明確に異なります。
         </p>
         <ul>
-          <li><strong>MCP への Vault 公開承認（オプトイン）：</strong>MCP の公開承認状態はアクティブな単一 Vault のファイル実体ごとに管理され、MCP クライアント側の接続設定とは独立しています。新規作成・未承認 Vault の選択・別 Vault への切替（以前に承認していた Vault へ戻す場合を含む）・バックアップからの復元・形式変換（平文／暗号化変換や Recovery Spell 再発行）・コピーや差し替えファイルの選択では、公開状態は常に <code>pending</code>（非公開）となり、利用者が Native Host を通じて明示的に公開承認しない限り MCP サーバーはデータを提供しません。現在アクティブな承認済み Vault と同一ファイルをそのまま開き直した場合に限り承認状態が維持されます。公開承認はいつでも取り消すことができ、取り消し後は直ちに非公開となり、開き直しても非公開のまま維持されます。</li>
+          <li><strong>MCP Instance ごとの固定 Vault Target と明示的公開承認（オプトイン）：</strong>MCP Server は Chrome Profile の Active Vault に自動追従しません。Windows Tray で管理する各 MCP Instance は、設定された固定の Vault Target（ローカル絶対パス）のみを参照します。公開承認は「Instance × Vault Target」の組み合わせごとに管理され、承認が行われるまで（<code>pending</code> 等の未承認状態では）MCP Server はデータを提供しません。同じ Vault を複数の Instance から参照する場合も、Instance ごとに個別の公開承認が必要です。公開承認は Tray からいつでも取り消すことができ、撤回後は即座にその Instance からの読み取りが停止されます。</li>
           <li><strong>読み取り専用の提供機能：</strong><code>memocampus-mcp</code> は厳格な読み取り専用であり、Vault への書き込みや設定変更は行いません。提供するツールは、公開訪問履歴の検索、日別訪問一覧、ドメイン別統計、公開設定済み画像のメタデータ検索、公開設定済み画像のサムネイル取得（最大 256 KiB）の5種類のみです。</li>
           <li><strong>非公開データの保護：</strong><code>NeverSave</code> および <code>SaveButNoMcp</code> に一致する記録、公開設定されていない画像、シークレットウィンドウから保存された画像（MCP 公開不可）、画像原本データ、画像タグ、タブスナップショット、ナビゲーション遷移情報、および保存済み MHTML ページは MCP に提供されません。</li>
           <li><strong>MCP クライアントおよび外部 AI プロバイダーへの転送可能性：</strong>利用者が MCP 公開を承認し、外部の MCP クライアント（デスクトップ AI アプリ等）を接続してクエリを実行した場合、MCP ツールが返した閲覧URL・タイトル・メタデータ・画像サムネイル等の情報は当該 MCP クライアントへ渡され、<strong>そのクライアントを通じて外部の AI モデル提供者やクラウドサービスへ送信・処理される可能性があります</strong>。</li>
@@ -182,7 +182,7 @@
       <section id="developer-handling">
         <h2>7. 開発元によるデータの取扱いと通信</h2>
         <p>
-          現行の製品コード（拡張機能、Native Messaging Host、VisibleStore、MCP サーバー、トレイ常駐補助、インストーラー）および本公式サイトの実装に基づき、開発元によるデータの取扱いと通信方針を以下のとおり説明します。
+          現行の製品コード（拡張機能、Native Messaging Host、VisibleStore、MCP サーバー、Windows Tray アプリ、インストーラー）および本公式サイトの実装に基づき、開発元によるデータの取扱いと通信方針を以下のとおり説明します。
         </p>
         <ul>
           <li><strong>開発元サーバーへの送信：</strong>開発元が運営するサーバーへ、利用者の閲覧履歴・画像・MHTML・Vault データを収集または送信する機能は実装していません。</li>
@@ -190,7 +190,7 @@
           <li><strong>実装上確認されている通信および外部との接点：</strong>
             <ul>
               <li>利用者が右クリックから画像を手動保存する際、画像バイト列を取得するため拡張機能から対象画像URLへ <code>fetch</code> リクエストを行う場合があります。</li>
-              <li>利用者がオプションで Streamable HTTP モードの MCP サーバーを有効にした場合、ループバックアドレス（<code>127.0.0.1</code> または <code>[::1]</code>）のみでローカル待受を行います（Bearer トークン認証必須、<code>Origin</code> ヘッダ拒否、CORS なし）。</li>
+              <li>利用者が Windows Tray 等で Streamable HTTP モードの MCP Instance を設定・起動した場合、既定でローカルループバック（<code>127.0.0.1</code>、エンドポイント <code>/mcp</code>）のみで待受を行います（Instance 別 Bearer Token 認証必須、<code>Host</code> 検証、ブラウザー由来の <code>Origin</code> ヘッダ拒否、CORS なし）。外部公開サービスではありません。</li>
               <li>利用者が MCP クライアントを接続した場合、そのクライアントが外部 AI サービスと通信することがあります。</li>
               <li>その他、Google Chrome 自体の通信（通常のWeb閲覧、Chrome Web Store による拡張機能更新等）や、利用者が Vault 保存先としてクラウド同期フォルダを承認した場合の同期通信は、Memocampus の制御外で発生します。</li>
             </ul>

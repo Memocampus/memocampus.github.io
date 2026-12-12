@@ -17,7 +17,7 @@
     <div class="container header-inner">
       <a class="brand" href="../">
         <span>Memocampus</span>
-        <span class="brand-version">v0.8.0 Pre-release</span>
+        <span class="brand-version">v0.2.0 Preparing</span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="../">Home</a>
@@ -32,8 +32,8 @@
     <header class="doc-header">
       <h1>Memocampus Privacy Policy</h1>
       <p class="doc-meta">
-        Product: Memocampus (Planned Version v0.8.0 / Chrome Extension ID: <code>cdklofjfcjagkaclekmicliailmlnfla</code>)<br>
-        Last Updated: November 25, 2026 (Pre-submission draft for Chrome Web Store)
+        Product: Memocampus (v0.1.0 Available / v0.2.0 In Release Preparation / Chrome Extension ID: <code>cdklofjfcjagkaclekmicliailmlnfla</code>)<br>
+        Last Updated: December 12, 2026 (Updated for v0.2.0 specification)
       </p>
     </header>
 
@@ -64,11 +64,11 @@
         </p>
         <ul>
           <li>The Memocampus Google Chrome extension (Extension ID: <code>cdklofjfcjagkaclekmicliailmlnfla</code>)</li>
-          <li>The local Windows companion components (Native Messaging Host, tray supervisor, and read-only MCP server <code>memocampus-mcp</code>)</li>
+          <li>The local Windows companion components (Native Messaging Host, Windows Tray app, and read-only MCP server <code>memocampus-mcp</code>)</li>
           <li>This official website (<code>https://memocampus.github.io/</code>)</li>
         </ul>
         <p>
-          Memocampus v0.8.0 is currently being prepared for Chrome Web Store review. The last updated date is shown at the top of this page.
+          Memocampus v0.1.0 is currently published, and v0.2.0 (Phase 2) is in release preparation. This Policy reflects the v0.2.0 product specification. The last updated date is shown at the top of this page.
         </p>
       </section>
 
@@ -115,8 +115,8 @@
               </tr>
               <tr>
                 <td>User Input &amp; Configuration</td>
-                <td>Image tags (local-only), search queries and date filters, Privacy Gate rules and imported CSV rules, custom Vault paths, Recovery Spell, and backup passwords (never stored)</td>
-                <td>Data entered or configured by you in the UI. Backup passwords are used only during encryption/decryption and are never saved.</td>
+                <td>Image tags (local-only), search queries and date filters, Privacy Gate rules and imported CSV rules, per-Chrome-profile Active Vault settings and profile routing identifier (<code>profileScope</code>), MCP instance settings and fixed Vault targets, custom Vault paths, Recovery Spell, and backup passwords (never stored)</td>
+                <td>Data entered or configured by you in the UI or Tray. <code>profileScope</code> separates settings per Chrome profile for the same Windows user and is not an authentication credential. Backup passwords are used only during encryption/decryption and are never saved.</td>
               </tr>
             </tbody>
           </table>
@@ -126,7 +126,7 @@
       <section id="recording-scope">
         <h2>3. Recording Start and Scope</h2>
         <ul>
-          <li><strong>Explicit First-Time Start:</strong> Automatic recording does not start upon installation. You must create or select a Vault and explicitly start recording during onboarding. Navigations started before the recording start timestamp are not backfilled.</li>
+          <li><strong>Explicit First-Time Start:</strong> Automatic recording does not start upon installation. In each Chrome profile, you must create or select a Vault and explicitly start recording during onboarding before automatic recording begins. Active Vault selection and recording start states are managed independently per Chrome profile, and navigations started before the recording start timestamp are not backfilled.</li>
           <li><strong>Excluded from Automatic Recording:</strong> Non-<code>http://</code>/<code>https://</code> schemes (such as <code>chrome://</code>, <code>about:</code>, <code>file://</code>, and <code>chrome-extension://</code>), incognito windows, subframes (iframes), prerendered pages, and SPA <code>pushState</code>/<code>replaceState</code> transitions are excluded from automatic visit recording.</li>
           <li><strong>Privacy Gate Enforcement:</strong> Automatic visits and tab snapshots are checked by Privacy Gate before queueing, before flushing, and in the Native Host before storage. If the policy is uninitialized, corrupted, or unreadable, Privacy Gate fails closed—halting new automatic recording and displaying a warning badge on the extension icon.</li>
           <li><strong>When Saving May Fail:</strong> Recording or saving can fail if the Native Messaging Host is unreachable, the URL or format is unsupported, size limits are exceeded, incognito restrictions apply, disk/permission errors occur, or the policy cannot be read.</li>
@@ -136,19 +136,19 @@
       <section id="storage-encryption">
         <h2>4. Storage Location and Encryption</h2>
         <ul>
-          <li><strong>Local Vault:</strong> Data is stored in a single SQLite file (local Vault) on your PC. <code>%LOCALAPPDATA%\Memocampus\memocampus.sqlite3</code> is only a suggested default path during setup and is never created automatically upon installation or startup without your action. A Vault becomes active only when you explicitly create one or select an existing file, and if a configured Vault file goes missing, Memocampus will not recreate it automatically.</li>
+          <li><strong>Local Vault:</strong> Data is stored in a single SQLite file (local Vault) on your PC. <code>%LOCALAPPDATA%\Memocampus\memocampus.sqlite3</code> is only a suggested default path during setup and is never created automatically upon installation or startup without your action. Active Vault selection is managed independently per Chrome profile (not shared across profiles), and one Vault file cannot be used concurrently by multiple profiles. A Vault becomes active only when you explicitly create one or select an existing file, and if a configured Vault file goes missing, Memocampus will not recreate it automatically.</li>
           <li><strong>User-Selected Locations &amp; Restrictions:</strong> You may select a custom local folder. Network paths (UNC), network drives, optical drives, RAM disks, and the application executable directory are rejected. Cloud-synced folders (such as OneDrive, Dropbox, or Google Drive), removable drives, and non-NTFS/ReFS filesystems require a warning and explicit user approval.</li>
           <li><strong>SQLCipher 4 Encryption:</strong> Newly created encrypted Vaults (the default) encrypt the entire database (visits, metadata, images, thumbnails, tags, and MHTML pages) using SQLCipher 4, with temporary database operations kept in memory (<code>PRAGMA temp_store = MEMORY</code>).</li>
           <li><strong>Windows DPAPI and Recovery Spell:</strong> The Vault encryption key is derived via HKDF-SHA256 from a vault-specific salt and a 43-character Recovery Spell generated from OS cryptographic randomness. The Recovery Spell is shown once at creation and must be confirmed before committing. For daily use, a Windows user-scoped DPAPI-protected key cache (under <code>%LOCALAPPDATA%\Memocampus\keys\</code>) allows opening the Vault without re-entering the Recovery Spell each time.</li>
-          <li><strong>Unencrypted Items &amp; Security Limits:</strong> Plain-mode Vaults (if selected), configuration and policy files (<code>config.json</code>, <code>policy.json</code>, <code>domain-approvals.json</code>), startup logs (which do not include URLs or titles), and transient queued events in <code>chrome.storage.local</code> awaiting host delivery are not encrypted by SQLCipher. <strong>Encryption reduces the risk of unauthorized reading of the Vault file at rest, but it does not protect against all threats—such as malware running under the same Windows user account, direct access to an unlocked device, or a leaked Recovery Spell.</strong></li>
-          <li><strong>Backup and Restore:</strong> Memocampus supports standard backups (for encrypted Vaults, <code>.mcbackup</code> requiring Recovery Spell verification) and password-protected backups (Argon2id + XChaCha20-Poly1305). Restoring always creates a new Vault file without overwriting existing ones, and MCP publication starts as <code>pending</code> (closed).</li>
+          <li><strong>Unencrypted Items &amp; Security Limits:</strong> Plain-mode Vaults (if selected), configuration, policy, and approval files (per-Chrome-profile settings under <code>profiles/</code>, <code>policy.json</code>, <code>domain-approvals.json</code>, <code>mcp-publications.json</code>, <code>tray-settings.json</code>, and per-instance HTTP Bearer token files), startup logs (which do not include URLs or titles), and transient queued events in <code>chrome.storage.local</code> awaiting host delivery are not encrypted by SQLCipher. <strong>Encryption reduces the risk of unauthorized reading of the Vault file at rest, but it does not protect against all threats—such as malware running under the same Windows user account (which can also read token and configuration files), direct access to an unlocked device, or a leaked Recovery Spell.</strong></li>
+          <li><strong>Backup and Restore:</strong> Memocampus supports standard backups (for encrypted Vaults, <code>.mcbackup</code> requiring Recovery Spell verification) and password-protected backups (Argon2id + XChaCha20-Poly1305). Restoring always creates a new Vault file without overwriting existing ones, and a restored Vault is never automatically published to MCP (you must configure it as a fixed Vault target on an MCP instance and explicitly approve publication).</li>
         </ul>
       </section>
 
       <section id="privacy-gate">
         <h2>5. Privacy Gate (NeverSave and SaveButNoMcp)</h2>
         <p>
-          Memocampus provides two distinct URL rule zones to control local recording and MCP visibility separately:
+          Memocampus provides two distinct URL rule zones to control local recording and MCP visibility separately. These rules (<code>policy.json</code>) are shared across Chrome profiles under the same Windows user:
         </p>
         <h3>NeverSave (Blind Zone)</h3>
         <ul>
@@ -171,7 +171,7 @@
           Storing data locally in your Vault is fundamentally separate from sharing data with external AI services through MCP (Model Context Protocol).
         </p>
         <ul>
-          <li><strong>Vault-Level MCP Publication Opt-In:</strong> MCP publication approval is tracked only for the single active Vault file identity and is separate from MCP client connection settings. Creating a new Vault, opening an unapproved Vault, switching to another Vault (including switching back to a previously approved Vault), restoring from a backup, converting Vault format (plain/encrypted conversion or Recovery Spell reissue), or opening a copied or replaced file always sets publication to <code>pending</code> (closed); the MCP server refuses access until you explicitly approve publication via the Native Host. Approval is preserved only when re-opening the exact same currently active approved Vault file. You can revoke approval at any time, which immediately closes MCP access and remains closed upon re-opening.</li>
+          <li><strong>Fixed Vault Targets &amp; Explicit Per-Instance Approval (Opt-In):</strong> The MCP server does not automatically follow a Chrome profile's Active Vault. Each MCP instance managed in the Windows Tray reads only its configured fixed Vault target (an absolute local path). Publication approval is managed per Instance + Vault Target pair; until explicitly approved, the MCP server refuses access. Even if multiple instances read the same Vault, each instance requires its own approval. You can revoke approval from the Tray at any time, which immediately stops that instance from reading the Vault.</li>
           <li><strong>Strictly Read-Only Capabilities:</strong> <code>memocampus-mcp</code> is strictly read-only and cannot modify your Vault or configuration. It exposes only 5 tools: searching public visits, listing public visits by day, retrieving public domain statistics, searching metadata of explicitly MCP-public images, and retrieving thumbnails (up to 256 KiB) of those public images.</li>
           <li><strong>Protection of Private Data:</strong> Records matching <code>NeverSave</code> or <code>SaveButNoMcp</code>, images not individually marked MCP-public, images saved from incognito windows (which cannot be published to MCP), original image bytes, image tags, tab snapshots, navigation transition events, and saved MHTML pages are never exposed to MCP.</li>
           <li><strong>Possible Transfer to External AI Providers:</strong> Once you approve MCP publication and connect an MCP client (such as a desktop AI application), data returned by MCP tools (such as visited URLs, titles, page metadata, or image thumbnails) is handed to that MCP client and <strong>may be transmitted to and processed by external AI model providers or cloud services</strong>.</li>
@@ -182,7 +182,7 @@
       <section id="developer-handling">
         <h2>7. Developer Data Handling and Network Activity</h2>
         <p>
-          Based on the current implementation of the product components (extension, Native Messaging Host, VisibleStore, MCP server, tray supervisor, and installer) and this website:
+          Based on the current implementation of the product components (extension, Native Messaging Host, VisibleStore, MCP server, Windows Tray app, and installer) and this website:
         </p>
         <ul>
           <li><strong>No Transmission to Developer Servers:</strong> Memocampus does not implement any feature that sends your browsing history, images, MHTML pages, or Vault files to developer-operated servers.</li>
@@ -190,7 +190,7 @@
           <li><strong>Observed Network Interactions &amp; External Boundaries:</strong>
             <ul>
               <li>When you explicitly save an image via the context menu, the extension may issue a <code>fetch</code> request to the target image URL to retrieve the image bytes for local storage.</li>
-              <li>When you explicitly enable the optional Streamable HTTP transport on <code>memocampus-mcp</code>, it listens strictly on local loopback (<code>127.0.0.1</code> or <code>[::1]</code>) with mandatory Bearer token authentication, no CORS headers, and rejection of requests carrying an <code>Origin</code> header.</li>
+              <li>When you configure and start a Streamable HTTP MCP instance via the Windows Tray app, it listens strictly on local loopback (<code>127.0.0.1</code> by default, endpoint <code>/mcp</code>) with mandatory per-instance Bearer token authentication, <code>Host</code> validation, no CORS headers, and rejection of requests carrying a browser <code>Origin</code> header. It is not an internet-facing service.</li>
               <li>When you connect an external MCP client, that client may communicate with external AI services.</li>
               <li>Other browser or OS-level network activity (such as normal web browsing in Chrome, Chrome Web Store extension updates, or cloud syncing if you approve a cloud-synced folder for your Vault) occurs outside Memocampus's control.</li>
             </ul>
