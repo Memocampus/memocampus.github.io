@@ -17,7 +17,7 @@
     <div class="container header-inner">
       <a class="brand" href="../">
         <span>Memocampus</span>
-        <span class="brand-version">v0.2.0 準備中</span>
+        <span class="brand-version">v0.2.0</span>
       </a>
       <nav class="site-nav" aria-label="メインナビゲーション">
         <a href="../">トップ</a>
@@ -32,8 +32,8 @@
     <header class="doc-header">
       <h1>Memocampus プライバシーポリシー</h1>
       <p class="doc-meta">
-        対象製品：Memocampus（v0.1.0 公開中 ／ v0.2.0 リリース準備中 ／ Chrome拡張機能 ID：<code>cdklofjfcjagkaclekmicliailmlnfla</code>）<br>
-        最終更新日：2026年12月12日（v0.2.0 仕様反映版）
+        対象製品：Memocampus v0.2.0（Chrome拡張機能 ID：<code>cdklofjfcjagkaclekmicliailmlnfla</code>）<br>
+        最終更新日：2026年12月14日（v0.2.0 対応版）
       </p>
     </header>
 
@@ -68,7 +68,7 @@
           <li>本公式サイト（<code>https://memocampus.github.io/</code>）</li>
         </ul>
         <p>
-          現在 Memocampus v0.1.0 を公開しており、v0.2.0（Phase 2）はリリース準備中です。本ポリシーは v0.2.0 の製品仕様を反映しています。最終更新日は本ページ上部に記載のとおりです。
+          本ポリシーは Memocampus v0.2.0 の製品仕様に基づいています。最終更新日は本ページ上部に記載のとおりです。
         </p>
       </section>
 
@@ -137,7 +137,7 @@
         <h2>4. 保存場所と暗号化</h2>
         <ul>
           <li><strong>ローカルVault：</strong>データは利用者のPC上の単一 SQLite ファイル（ローカルVault）に保存されます。<code>%LOCALAPPDATA%\Memocampus\memocampus.sqlite3</code> は初期設定時の既定候補パスであり、インストールや起動によって利用者の同意なく自動作成されることはありません。Active Vault の選択は Chrome Profile ごとに独立して管理され（Profile 間で共有されません）、1つの Vault ファイルを複数 Profile で同時に使用することはできません。Vault は利用者が明示的に作成または既存ファイルを選択したときにのみ利用可能となり、設定済みの Vault ファイルが見つからない場合でも自動的に再作成は行いません。</li>
-          <li><strong>保存先の選択と制限：</strong>利用者はローカルフォルダを保存先に選択できます。ネットワークパス（UNC）・ネットワークドライブ・光学ドライブ・RAMディスク・実行ファイル配置フォルダは選択できません。OneDrive・Dropbox・Google Drive 等のクラウド同期フォルダ、リムーバブルドライブ、NTFS / ReFS 以外のファイルシステムは警告のうえ利用者の明示的な承認が必要です。</li>
+          <li><strong>保存先の選択と制限：</strong>利用者はローカルフォルダを保存先に選択できます。ネットワークパス（UNC）・ネットワークドライブ・光学ドライブ・RAMディスク・実行ファイル配置フォルダは選択できません。OneDrive・Dropbox・Google Drive 等のクラウド同期フォルダ、リムーバブルドライブ、NTFS / ReFS 以外のファイルシステムは警告のうえ利用者の明示的な承認が必要です。なお、クラウドストレージを介した運用や複数PCからの同時書き込みには対応していません。</li>
           <li><strong>SQLCipher 4 による暗号化：</strong>新規作成される暗号化Vault（既定）は SQLCipher 4 によりデータベース全体（閲覧履歴・メタデータ・画像・サムネイル・タグ・MHTMLページ）を暗号化します。一時作業領域もメモリ上（<code>PRAGMA temp_store = MEMORY</code>）で処理されます。</li>
           <li><strong>Windows DPAPI と Recovery Spell：</strong>暗号化Vaultの鍵は、OS の暗号論的乱数から生成される43文字の「Recovery Spell（ふっかつのじゅもん）」とVault固有のソルトから HKDF-SHA256 により導出されます。Recovery Spell は作成時に一度だけ表示され、確認入力が完了するまで保存されません。日常利用では Windows DPAPI（ユーザー保護）で暗号化した鍵キャッシュ（<code>%LOCALAPPDATA%\Memocampus\keys\</code> 配下）を用いることで、毎回入力せずにVaultを開けます。</li>
           <li><strong>暗号化の対象外と限界：</strong>平文モード（plain）を選択したVault、設定・ポリシー・承認管理ファイル（<code>profiles/</code> 配下の Chrome Profile 別設定、<code>policy.json</code>、<code>domain-approvals.json</code>、<code>mcp-publications.json</code>、<code>tray-settings.json</code>、Instance 別 HTTP Bearer Token ファイル等）、URLやタイトルを含まない起動ログ、および Native Host へ送信待機中の一時キュー（<code>chrome.storage.local</code>）は SQLCipher の暗号化対象外です。<strong>暗号化は保存ファイルへの不正閲覧リスクを低減するものであり、同一 Windows ユーザー権限で動作するマルウェア（Token ファイルや設定ファイルの読み取りを含みます）、ロック解除された端末への直接アクセス、Recovery Spell の漏えい等、すべての脅威を防ぐものではありません。</strong></li>
@@ -204,7 +204,7 @@
           <li><strong>利用者による管理と削除：</strong>利用者は拡張機能のUIから、単一の訪問履歴、検索条件に一致する訪問履歴、特定URLの関連記録、保存済み画像（個別・タグ指定・全件）、および保存済み MHTML ページを、削除プレビュー確認のうえで削除できます。削除はゴミ箱を経由せず即時に実行されます（SQLite の <code>VACUUM</code> は自動実行されません）。</li>
           <li><strong>削除後のデータ残存について：</strong>アプリケーション上での削除操作と、記録媒体（SSD・HDD等）からの完全な物理消去は異なります。Memocampus は SQLite の標準的な <code>DELETE</code> 処理（ロールバックジャーナルモード <code>DELETE</code>）を使用しており、<code>VACUUM</code> や <code>secure_delete</code> による上書き消去を自動実行しないため、削除前のデータが Vault ファイル内の未使用領域（空きページ）に将来の書き込みで上書きされるまで残る場合や、トランザクション処理中に一時的なロールバックジャーナルへ残る場合があります。残存データの保護状態は Vault の形式によって異なり、暗号化 Vault（SQLCipher 4）では空きページやジャーナルも含めて暗号化されますが（Vault 鍵を持つ場合は復元の余地があります）、平文 Vault では平文のまま残る可能性があります。なお、Memocampus の通常の削除操作は記録媒体上の安全な物理消去を保証するものではありません。</li>
           <li><strong>バックアップへの残存：</strong>アクティブな Vault からデータを削除しても、過去に作成された独立したバックアップファイル（<code>.sqlite3</code> / <code>.mcbackup</code>）内のデータは変更・削除されません。必要に応じて利用者自身でバックアップファイルを削除してください。</li>
-          <li><strong>アンインストールと Vault の関係：</strong>Windows インストーラーから Memocampus をアンインストールすると、実行ファイル、トレイ自動起動設定、Native Messaging 登録は削除されますが、利用者のデータ保護のため <strong>Vault ファイルおよび <code>%LOCALAPPDATA%\Memocampus</code> 内のデータは自動削除されません</strong>。Vault ファイルを完全に削除する場合は、エクスプローラー等から手動で削除してください。</li>
+          <li><strong>アンインストールと Vault の関係：</strong>Windows インストーラーから Memocampus をアンインストールすると、管理対象のトレイおよび MCP プロセスを協調終了したうえで、実行ファイル、トレイ自動起動設定、Native Messaging 登録を削除します。利用者のデータ保護のため、<strong>既存の Vault ファイル、暗号鍵、プロファイル設定、MCP 設定、バックアップ、その他 <code>%LOCALAPPDATA%\Memocampus</code> 内のデータは自動削除されず保全されます</strong>。Vault ファイルを完全に削除する場合は、エクスプローラー等から手動で削除してください。</li>
         </ul>
       </section>
 

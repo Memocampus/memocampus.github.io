@@ -18,7 +18,7 @@
     <div class="container header-inner">
       <a class="brand" href="./">
         <img class="brand-logo" src="assets/logo.svg" alt="Memocampus" width="646" height="93">
-        <span class="brand-version">v0.2.0 準備中</span>
+        <span class="brand-version">v0.2.0</span>
       </a>
       <nav class="site-nav" aria-label="メインナビゲーション">
         <a href="./" aria-current="page">トップ</a>
@@ -32,7 +32,7 @@
 
   <main id="main" class="container">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="status-badge">v0.1.0 公開中 ／ v0.2.0 リリース準備中</div>
+      <div class="status-badge">v0.2.0 リリース — Chrome Web Store / Windows版</div>
       <div class="hero-copy">
         <img src="assets/copy.svg" alt="No More Bookmarks. Your Web. Your Memory. Your Vault." width="851" height="318">
       </div>
@@ -42,10 +42,10 @@
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/memocampus/cdklofjfcjagkaclekmicliailmlnfla">Chrome Web Store で追加</a>
-        <a class="btn btn-secondary" href="https://github.com/motoki-kentaro/Memocampus/releases/tag/v0.1.0">Windows版 v0.1.0 をダウンロード</a>
+        <a class="btn btn-secondary" href="https://github.com/motoki-kentaro/Memocampus/releases">Windows版 v0.2.0 をダウンロード</a>
       </div>
       <p class="hero-note">
-        ご利用には Chrome 拡張機能と Windows 向けローカルコンポーネント（GitHub Release 配布）の両方が必要です。本ページはリリース準備中の v0.2.0（Phase 2）製品仕様を反映しています。
+        ご利用には Chrome 拡張機能と Windows アプリ（GitHub Releases 配布）の両方が必要です。Windows アプリと Chrome 拡張機能は、どちらも v0.2.0 を揃えてご利用ください。
       </p>
       <figure class="hero-visual">
         <img src="assets/hero.png" alt="Memocampus の履歴タイムライン、カレンダー、ドメイン絞り込みおよび Chrome サイドパネルの画面イメージ" width="1907" height="940">
@@ -59,8 +59,35 @@
         Memocampusは、単なるブックマーク管理ツールではありません。「いつ・どのページを見たか」という閲覧の流れ、ページのタイトルやメタデータ、そして残しておきたい画像やMHTMLスナップショットをローカルのデータベース（Vault）に記録し、記憶をたどるように振り返るためのツールです。
       </p>
       <p>
-        Google Chrome拡張機能とWindows向けローカルコンポーネント（Native Messaging Host・Windows Trayアプリ・読み取り専用MCPサーバー）を組み合わせて動作します。自動記録はインストール直後に無断で開始されることはなく、各Chrome ProfileでVaultの作成または選択後に利用者自身が明示的に開始します。Phase 2（v0.2.0）では、Chrome ProfileごとのVault分離と複数MCP Server Instance管理により、ローカルでの記憶管理と任意AI連携をより柔軟に使い分けられるようになりました。
+        Windows 版 Google Chrome 拡張機能と Windows アプリ（Native Messaging Host・Windows タスクトレイ・読み取り専用 MCP サーバー）を組み合わせて動作します。自動記録はインストール直後に無断で開始されることはなく、各 Chrome プロファイルで Vault の作成または選択後に利用者自身が明示的に開始します。v0.2.0 では、仕事とプライベートで閲覧記録を分けるプロファイル別 Vault 管理と、AI エージェントに参照させる Vault を選べる複数 MCP Instance 管理に対応し、閲覧記録を引き続きユーザー自身の管理下に保ったまま柔軟に活用できるようになりました。
       </p>
+    </section>
+
+    <section class="section" aria-labelledby="whats-new-heading">
+      <h2 id="whats-new-heading">v0.2.0 の主な新機能</h2>
+      <p>
+        v0.2.0 では、仕事とプライベートの使い分けや AI エージェントとの柔軟な連携、日々の管理のしやすさを強化しました。閲覧記録は引き続き、すべてあなた自身の管理下にあります。
+      </p>
+      <div class="card-grid">
+        <article class="card">
+          <h3>仕事とプライベートを分ける Vault 管理</h3>
+          <p>
+            Chrome プロファイルごとに独立した Vault を利用でき、仕事用・個人用など用途別に閲覧記録を分離できます。同じ Vault を複数プロファイルから同時に開く競合利用も防止します。
+          </p>
+        </article>
+        <article class="card">
+          <h3>AI に見せる Vault を選べる複数 MCP Instance</h3>
+          <p>
+            Windows タスクトレイから複数の MCP Server を独立して管理でき、Instance ごとに参照する Vault を選択できます。Instance 単位の公開承認と Bearer Token 認証により、承認した Vault だけを AI エージェントへ読み取り専用で提供します。
+          </p>
+        </article>
+        <article class="card">
+          <h3>扱いやすいタスクトレイと安心のインストーラー</h3>
+          <p>
+            高 DPI 環境への対応やステータスアイコンの視認性を改善し、Instance の稼働状態や Windows ログオン時の自動起動をわかりやすく管理できます。アンインストール時は管理対象の MCP プロセスを協調終了し、既存の Vault・暗号鍵・プロファイル設定・MCP 設定を保全します。
+          </p>
+        </article>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="features-heading">
@@ -90,11 +117,11 @@
     <section class="section" aria-labelledby="vault-heading">
       <h2 id="vault-heading">ローカルVault・Chromeプロファイル別管理と暗号化</h2>
       <p>
-        Memocampusはローカルファーストで設計されており、データの所有権はすべて利用者に帰属します。記録されたデータは開発元のサーバーではなく、利用者自身のPC上の単一SQLiteファイル（ローカルVault）に保存され、保存先も利用者自身が管理します。<code>%LOCALAPPDATA%\Memocampus\memocampus.sqlite3</code> は初期設定時の既定候補パスであり、インストールや起動時に暗黙に作成されることはありません（ローカルフォルダの選択が可能で、ネットワークドライブ等は禁止、クラウド同期フォルダ等は明示的な承認が必要です）。
+        Memocampusはローカルファーストで設計されており、閲覧記録は引き続きユーザー自身の管理下にあります。記録されたデータは開発元のサーバーではなく、あなた自身のPC上の単一SQLiteファイル（ローカルVault）に保存され、保存先も自分で管理できます。<code>%LOCALAPPDATA%\Memocampus\memocampus.sqlite3</code> は初期設定時の既定候補パスであり、インストールや起動時に暗黙に作成されることはありません（任意のローカルフォルダを選択できますが、ネットワークドライブやクラウドストレージを介した複数PCでの同時書き込みには対応していません）。
       </p>
       <ul>
-        <li><strong>Chrome Profile別Active Vault：</strong>Chrome Profileごとに独立したActive Vaultを設定でき、Active Vault設定や記録開始状態はProfile間で共有されません。Vaultは利用者が明示的に作成または選択し、見つからない場合も自動再作成は行いません（1つのVaultファイルを複数Profileで同時に使用することはできません）。</li>
-        <li><strong>SQLCipher 4 暗号化：</strong>新規作成される暗号化VaultはSQLCipher 4でデータベース全体を暗号化します。</li>
+        <li><strong>Chrome プロファイル別の独立 Vault：</strong>仕事用・個人用など Chrome プロファイルごとに独立した Active Vault を設定でき、記録開始状態もプロファイルごとに管理されます。Vault は利用者が明示的に作成または選択し、見つからない場合も自動再作成は行いません（1つの Vault ファイルを複数プロファイルで同時に使うことはできないよう競合利用を防止します）。</li>
+        <li><strong>SQLCipher 4 暗号化（既定）：</strong>新規作成される暗号化VaultはSQLCipher 4でデータベース全体を暗号化します。</li>
         <li><strong>Windows DPAPI と Recovery Spell：</strong>日常利用時はWindows DPAPI（ユーザー保護）で鍵をキャッシュし、復元や別環境での復号には作成時に一度だけ表示される43文字の「Recovery Spell（ふっかつのじゅもん）」を使用します。</li>
         <li><strong>バックアップと復元：</strong>通常バックアップおよびパスワード保護バックアップ（Argon2id + XChaCha20-Poly1305）に対応し、復元時は既存Vaultを上書きせず新しいファイルを作成します。</li>
       </ul>
@@ -127,34 +154,33 @@
     </section>
 
     <section class="section" aria-labelledby="mcp-heading">
-      <h2 id="mcp-heading">複数MCP Server InstanceとWindows Tray管理</h2>
+      <h2 id="mcp-heading">複数 MCP Instance と Windows タスクトレイ管理</h2>
       <p>
-        Memocampusは、ローカルファーストの制御を維持したまま、ローカルのMCPサーバー（<code>memocampus-mcp</code>）を通じて対応するAIクライアントから公開承認済みデータを読み取り専用で検索できる機能（任意）を提供します。
+        Memocampusは、閲覧記録をローカルに保ったまま、ローカルのMCPサーバー（<code>memocampus-mcp</code>）を通じて対応するAIエージェントから公開承認済みVaultを読み取り専用で検索できる機能（任意）を提供します。
       </p>
       <ul>
-        <li><strong>複数 Instance と固定 Vault Target：</strong>用途やクライアントに応じて複数のMCP Server Instanceを管理し、Instanceごとに固定のVault Target（ローカル絶対パス）を指定できます。MCP Instanceの参照先はChrome ProfileのActive Vaultと独立しており、Profile側のActive Vault切替に自動追従しません。</li>
-        <li><strong>Instance ごとの明示的な公開承認と読み取り専用：</strong>公開承認は「Instance × Vault Target」の組み合わせごとに明示的に行います（既定は非公開、いつでも撤回可能、同一Vaultを複数Instanceから参照する場合も各Instanceで個別の承認が必要です）。MCP Serverは厳格な読み取り専用であり、Privacy Gate除外記録、公開未許可画像、シークレット保存画像、画像原本・タグ、MHTMLページは提供しません。</li>
-        <li><strong>stdio・Streamable HTTP 対応とローカル境界：</strong><code>stdio</code> およびローカルループバック（<code>127.0.0.1</code>、エンドポイント <code>/mcp</code>）での Streamable HTTP に対応しています。HTTP接続には公開承認とInstance別Bearer Tokenの両方が必要で、<code>Host</code>検証およびブラウザー<code>Origin</code>拒否（CORSなし）を実施します。外部公開MCPサービスを標準機能として提供するものではありません。</li>
-        <li><strong>外部 AI サービスとの境界・互換性：</strong>接続されたMCPクライアントへ返された検索結果は、そのクライアントを通じて外部AIプロバイダーへ送信される場合があります。未検証のAIクライアントとの互換性や絶対的な安全性は保証しません。詳細は<a href="privacy/#mcp-external-ai">プライバシーポリシー（MCPと外部AIサービス）</a>および<a href="https://github.com/motoki-kentaro/Memocampus/blob/main/docs/mcp-streamable-http.md">MCP接続ガイド</a>をご確認ください。</li>
+        <li><strong>AI エージェントに参照させる Vault を選択（固定 Vault Target）：</strong>用途やクライアントに応じて複数のMCP Server Instanceを独立して管理し、Instanceごとに参照する固定のローカルVaultを指定できます。MCP Instanceの参照先はChrome プロファイルのActive Vaultと独立しており、プロファイル側の切替に自動追従しません。</li>
+        <li><strong>Instance 単位の公開承認と読み取り専用アクセス：</strong>公開承認は「Instance × Vault Target」の組み合わせごとに明示的に行います（既定は非公開、いつでも撤回可能、同一Vaultを複数Instanceから参照する場合も各Instanceで個別の承認が必要です）。MCP Serverは厳格な読み取り専用であり、Privacy Gate除外記録、公開未許可画像、シークレット保存画像、画像原本・タグ、MHTMLページは提供しません。</li>
+        <li><strong>Instance 単位の Bearer Token 認証とローカル待受：</strong><code>stdio</code> およびローカルループバック（<code>127.0.0.1</code>、エンドポイント <code>/mcp</code>）での Streamable HTTP に対応しています。HTTP接続には公開承認とInstance別Bearer Tokenの両方が必要で、<code>Host</code>検証およびブラウザー<code>Origin</code>拒否（CORSなし）を実施します。外部公開MCPサービスではありません。</li>
+        <li><strong>外部 AI サービスとの境界・互換性：</strong>接続されたMCPクライアントへ返された検索結果は、そのクライアントを通じて外部AIプロバイダーへ送信される場合があります。特定のAIサービスとの接続互換性や絶対的な安全性は無条件に保証するものではありません。クライアントごとの接続方式・設定をご確認のうえご利用ください。詳細は<a href="privacy/#mcp-external-ai">プライバシーポリシー（MCPと外部AIサービス）</a>および<a href="https://github.com/motoki-kentaro/Memocampus/blob/main/docs/mcp-streamable-http.md">MCP接続ガイド</a>をご確認ください。</li>
       </ul>
 
-      <h3>Windows Tray アプリによる管理</h3>
+      <h3>Windows タスクトレイの改善と管理機能</h3>
       <ul>
-        <li><strong>Instance 管理と固定 Vault 指定：</strong>Trayの設定画面から複数のMCP Instanceを作成・編集・削除し、固定Vault Targetやポート、接続設定を構成できます。</li>
-        <li><strong>起動・停止・再起動と自動起動：</strong>Instance単位の起動・停止・再起動や「すべて起動／すべて停止」、Windowsログオン時のTray自動起動およびInstance単位の自動起動を設定できます。</li>
-        <li><strong>公開承認と HTTP Token 管理：</strong>アクセス管理画面で対象Vaultを確認して公開承認・撤回を行い、接続タブでループバックEndpointやInstance別HTTP Bearer Tokenの確認・コピー・再発行を行えます。</li>
-        <li><strong>異常状態からの復旧と状態確認：</strong>異常終了時の自動再起動（連続失敗時の停止保護付き）や手動再試行、設定再読み込み、未確認のTarget変更・不正設定時の起動抑止、ログフォルダ表示による診断に対応しています。</li>
+        <li><strong>高 DPI 対応とステータスアイコンの視認性改善：</strong>v0.2.0では設定画面を高DPI表示とスクロールに対応させ、確認画面の配置やステータスアイコンの色の見分けやすさを改善しました。</li>
+        <li><strong>MCP Instance の作成・稼働状態管理：</strong>Trayの設定画面から複数のMCP Instanceを作成・編集・削除し、固定Vault Targetやポート、接続設定を構成できます。Instance単位の起動・停止・再起動や「すべて起動／すべて停止」で稼働状態を管理でき、異常終了時の自動再起動（連続失敗時の停止保護付き）、設定再読み込み、ログフォルダ表示にも対応しています。</li>
+        <li><strong>公開承認・Bearer Token と自動起動管理：</strong>アクセス管理画面で対象Vaultを確認して公開承認・撤回を行い、接続タブでループバックEndpointやInstance別HTTP Bearer Tokenの確認・コピー・再発行を行えます。Windowsログオン時のTray自動起動およびInstance単位の自動起動も管理できます。</li>
       </ul>
     </section>
 
     <section id="download-status" class="section" aria-labelledby="status-heading">
       <h2 id="status-heading">入手方法・インストール手順・移行案内</h2>
       <p>
-        現在、Memocampus <strong>v0.1.0</strong> を公開しています。<strong>v0.2.0 はリリース準備中</strong>（正式公開前）であり、Chrome Web Store の審査完了や GitHub Release の公開はまだ確定していません。以下の導線から公開状況および対応バージョンを確認のうえご利用ください。
+        Memocampus <strong>v0.2.0</strong> をご利用いただくには、Chrome拡張機能（Chrome Web Store）とWindowsアプリ（GitHub Releases）の両方を導入し、<strong>どちらも v0.2.0 にバージョンを揃える</strong>必要があります。以下のリンクから各配布元の公開状況およびバージョンをご確認のうえ導入してください。
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/memocampus/cdklofjfcjagkaclekmicliailmlnfla">Chrome Web Store（拡張機能）</a>
-        <a class="btn btn-secondary" href="https://github.com/motoki-kentaro/Memocampus/releases/tag/v0.1.0">GitHub Release（Windows版 v0.1.0）</a>
+        <a class="btn btn-secondary" href="https://github.com/motoki-kentaro/Memocampus/releases">GitHub Releases（Windows版 v0.2.0）</a>
       </div>
       <div class="callout callout-warn">
         <p>
@@ -164,43 +190,41 @@
 
       <h3>インストール・セットアップ手順</h3>
       <ol>
-        <li><strong>両方を入手（対応バージョンを揃える）：</strong>Chrome Web Store から Chrome 拡張機能を追加し、<a href="https://github.com/motoki-kentaro/Memocampus/releases">GitHub Releases</a> から対応バージョンの Windows インストーラー（<code>Memocampus-Setup-x64.exe</code>）を入手してインストールします（拡張機能とWindowsアプリは対応するバージョンを組み合わせてください）。</li>
-        <li><strong>Vault を選択して記録を開始：</strong>利用する Chrome Profile で Memocampus サイドパネルを開き、Vault を新規作成または選択して記録を開始します（暗号化Vaultの場合は43文字の Recovery Spell を控えて確認します）。</li>
-        <li><strong>必要に応じて Tray で MCP Instance を設定：</strong>AI クライアントと連携する場合は、Windows Tray アプリで MCP Instance を作成し、固定 Vault Target と接続設定を保存します。</li>
-        <li><strong>明示的な公開承認と AI クライアント接続：</strong>Tray で対象 Instance の公開承認を行い、必要に応じて表示・コピーした Endpoint と HTTP Bearer Token（または <code>stdio</code> 引数）を用いて AI クライアントを接続します。詳しい接続手順は <a href="https://github.com/motoki-kentaro/Memocampus/blob/main/docs/mcp-streamable-http.md">MCP接続ガイド</a> をご参照ください。</li>
+        <li><strong>両方を入手し v0.2.0 で揃える：</strong><a href="https://github.com/motoki-kentaro/Memocampus/releases">GitHub Releases</a> から v0.2.0 の Windows インストーラー（<code>Memocampus-Setup-x64.exe</code>）を入手し、同じリリースの <code>SHA256SUMS.txt</code> と照合してからインストールします（インストーラーは拡張機能を導入しません）。あわせて Chrome Web Store から Memocampus 拡張機能を追加し、表示されているバージョンが Windows アプリと同じ v0.2.0 であることを確認します。</li>
+        <li><strong>Vault を選択して記録を開始：</strong>利用する Chrome プロファイルで Memocampus サイドパネルを開き、Vault を新規作成または選択して記録を開始します（暗号化Vaultの場合は43文字の Recovery Spell を控えて確認します）。仕事用・個人用などで分ける場合は、プロファイルごとに Vault を設定します。</li>
+        <li><strong>必要に応じて Tray で MCP Instance を設定：</strong>AI エージェントと連携する場合は、Windows タスクトレイで MCP Instance を追加し、参照させる固定 Vault Target と接続設定を保存します。</li>
+        <li><strong>明示的な公開承認と AI クライアント接続：</strong>アクセス管理画面で対象 Instance の公開を明示的に承認して Instance を起動し、接続タブの Endpoint と Bearer Token（または <code>stdio</code> 引数）を用いて AI クライアントを接続します。詳しい接続手順は <a href="https://github.com/motoki-kentaro/Memocampus/blob/main/docs/mcp-streamable-http.md">MCP接続ガイド</a> をご参照ください。</li>
       </ol>
 
       <h3>v0.1.0 からの移行（クリーンインストール）</h3>
       <div class="callout callout-warn">
         <p>
-          <strong>v0.2.0 への移行に関する重要なご注意：</strong>v0.2.0 には設定・接続方式の非互換変更が含まれるため、v0.1.0 からの<strong>上書きアップグレードはサポートされません</strong>。
+          <strong>v0.2.0 への移行に関する重要なご注意：</strong>v0.2.0 には設定・接続方式の非互換変更が含まれるため、v0.1.0 からの<strong>上書きアップグレードはサポートされません</strong>。旧版をアンインストールしてから v0.2.0 をクリーンインストールしてください。
         </p>
       </div>
       <ul>
-        <li><strong>停止・アンインストール後にクリーンインストール：</strong>v0.1.0 の Tray、Chrome、および旧 MCP Server を起動している AI クライアントを終了し、Windows の設定から旧版をアンインストールしたうえで v0.2.0 をクリーンインストールしてください。</li>
-        <li><strong>旧設定は自動移行されません：</strong>旧 Profile 設定、旧 MCP 公開承認、HTTP Token、旧 Tray 設定、AI クライアント接続設定は自動移行されません。導入後に各 Chrome Profile で Vault を再選択し、Tray で MCP Instance・公開承認・AI クライアント設定を再構成してください。</li>
-        <li><strong>Vault や暗号鍵を削除しない：</strong>アンインストールしても Vault ファイルや暗号鍵（<code>%LOCALAPPDATA%\Memocampus</code>）は自動削除されません。データディレクトリ全体を削除しないでください（旧 <code>tray-settings.json</code> がある場合は v0.2.0 Tray 初回起動前にそのファイルのみバックアップまたは別名変更してください）。</li>
+        <li><strong>停止・アンインストール後にクリーンインストール：</strong>v0.1.0 のトレイ、Chrome、および旧 MCP Server を起動している AI クライアントを終了し、Windows の設定（「アプリ」）から旧版をアンインストールしたうえで v0.2.0 をクリーンインストールしてください（v0.2.0 のアンインストーラーは、アンインストール時に管理対象のトレイおよび MCP プロセスを協調終了します）。</li>
+        <li><strong>既存の Vault・暗号鍵・設定は保全されます：</strong>アンインストールしても既存の Vault ファイル、暗号鍵、プロファイル設定、MCP 設定、バックアップ、ログ（<code>%LOCALAPPDATA%\Memocampus</code>）は保全されます。データディレクトリ全体を削除しないでください。</li>
+        <li><strong>旧設定の扱いと再構成：</strong>旧 <code>tray-settings.json</code> がある場合は、v0.2.0 トレイの初回起動前にそのファイルのみを明示的にバックアップまたは別名変更してください（旧形式は移行されず、上書きせず読み込みを拒否します）。旧プロファイル設定、旧公開承認、旧 Token、AI クライアント接続設定は自動移行されず、旧承認を新しい承認として扱わないでください。導入後に各 Chrome プロファイルで Vault を再選択し、トレイで MCP Instance・公開承認・AI クライアント設定を再構成してください。</li>
         <li><strong>詳細手順：</strong>クリーンインストールと旧公開承認撤回の確認手順の詳細は <a href="https://github.com/motoki-kentaro/Memocampus/blob/main/installer/README.md#v020-clean-installation">Installer README（v0.2.0 clean installation）</a> をご確認ください。</li>
       </ul>
 
       <dl class="meta-list">
         <dt>製品名</dt>
         <dd>Memocampus</dd>
-        <dt>現行公開バージョン</dt>
-        <dd>v0.1.0（公開中）</dd>
-        <dt>次期バージョン</dt>
-        <dd>v0.2.0（リリース準備中・正式公開前）</dd>
+        <dt>バージョン</dt>
+        <dd>v0.2.0（Windows アプリと Chrome 拡張機能を v0.2.0 で揃えてご利用ください）</dd>
         <dt>Chrome Web Store</dt>
         <dd><a href="https://chromewebstore.google.com/detail/memocampus/cdklofjfcjagkaclekmicliailmlnfla">Memocampus — Chrome Web Store</a>（拡張機能 ID：<code>cdklofjfcjagkaclekmicliailmlnfla</code>）</dd>
         <dt>Windows版リリース</dt>
-        <dd><a href="https://github.com/motoki-kentaro/Memocampus/releases/tag/v0.1.0">GitHub Release v0.1.0</a> ／ <a href="https://github.com/motoki-kentaro/Memocampus/releases">GitHub Releases 一覧</a></dd>
+        <dd><a href="https://github.com/motoki-kentaro/Memocampus/releases">GitHub Releases（Memocampus-Setup-x64.exe）</a>（自動更新なし）</dd>
         <dt>対応環境</dt>
         <dd>
           <ul>
             <li><strong>Windows 11 x64：</strong>動作確認済み</li>
             <li><strong>Windows 10：</strong>未検証</li>
             <li><strong>Windows Server：</strong>サポート対象外</li>
-            <li><strong>ブラウザ：</strong>Google Chrome 116 以降（Windows向けローカルコンポーネントとの連携が必要）</li>
+            <li><strong>ブラウザ：</strong>Google Chrome 116 以降（Windows 版。Windows アプリとの連携が必要／モバイル版 Chrome では拡張機能を利用できません）</li>
           </ul>
         </dd>
         <dt>ドキュメント</dt>
@@ -217,10 +241,10 @@
 
       <h3>既知の制限</h3>
       <ul>
-        <li><strong>同一 Vault の同時利用不可：</strong>Chrome Profile ごとに独立した Active Vault を設定できますが、1つの Vault ファイルを複数の Chrome Profile で同時に使用することはできません。</li>
-        <li><strong>Profile と MCP Instance の独立性：</strong>Chrome Profile の Active Vault と MCP Instance の固定 Target は独立しており、Vault の不存在や承認状態が不明な場合に自動作成・自動公開されることはありません。</li>
-        <li><strong>リリース準備中の注意：</strong>v0.2.0 はリリース準備中のため、正式公開前における各配布先の公開状態や未検証 AI クライアントとの互換性は保証されません。</li>
-        <li><strong>対応環境・配布形式：</strong>Windows 10 は未検証、Windows Server はサポート対象外です。インストーラーにはコード署名がありません。表示言語は日本語・英語のみです。</li>
+        <li><strong>同一 Vault の同時利用・複数 PC 同時書き込み不可：</strong>Chrome プロファイルごとに独立した Active Vault を設定できますが、1つの Vault ファイルを複数のプロファイルで同時に使用することはできません。また、クラウドストレージ等を介した複数 PC からの同時書き込みには対応していません。</li>
+        <li><strong>プロファイルと MCP Instance の独立性：</strong>Chrome プロファイルの Active Vault と MCP Instance の固定 Target は独立しており、Vault の不存在や承認状態が不明な場合に自動作成・自動公開されることはありません。</li>
+        <li><strong>MCP クライアントとの互換性：</strong>クライアントごとに接続方式（Streamable HTTP／stdio）と設定をご確認のうえご利用ください。特定の AI サービスとの接続互換性は無条件に保証していません。</li>
+        <li><strong>対応環境・配布形式：</strong>Windows 10 は未検証、Windows Server はサポート対象外です。インストーラーにはコード署名がなく、Windows アプリは自動更新しません。表示言語は日本語・英語のみです。</li>
         <li><strong>旧スキーマ Vault：</strong>古いバージョンで作成した Vault（スキーマ 9 以前）は利用・変換できません。</li>
       </ul>
     </section>

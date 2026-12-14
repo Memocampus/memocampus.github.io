@@ -18,7 +18,7 @@
     <div class="container header-inner">
       <a class="brand" href="./">
         <img class="brand-logo" src="../assets/logo.svg" alt="Memocampus" width="646" height="93">
-        <span class="brand-version">v0.2.0 Preparing</span>
+        <span class="brand-version">v0.2.0</span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="./" aria-current="page">Home</a>
@@ -32,7 +32,7 @@
 
   <main id="main" class="container">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="status-badge">v0.1.0 Available / v0.2.0 In Release Preparation</div>
+      <div class="status-badge">v0.2.0 Release — Chrome Web Store &amp; Windows</div>
       <div class="hero-copy">
         <img src="../assets/copy.svg" alt="No More Bookmarks. Your Web. Your Memory. Your Vault." width="851" height="318">
       </div>
@@ -42,10 +42,10 @@
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/memocampus/cdklofjfcjagkaclekmicliailmlnfla">Add from Chrome Web Store</a>
-        <a class="btn btn-secondary" href="https://github.com/motoki-kentaro/Memocampus/releases/tag/v0.1.0">Download Windows v0.1.0</a>
+        <a class="btn btn-secondary" href="https://github.com/motoki-kentaro/Memocampus/releases">Download Windows v0.2.0</a>
       </div>
       <p class="hero-note">
-        Both the Chrome extension and the local Windows companion components (via GitHub Releases) are required. This page reflects the v0.2.0 (Phase 2) specification currently in release preparation.
+        Both the Chrome extension and the Windows app (via GitHub Releases) are required. Use matching v0.2.0 versions of both components.
       </p>
       <figure class="hero-visual">
         <img src="../assets/hero.png" alt="Memocampus history timeline, calendar, domain filter, and Chrome side panel interface" width="1907" height="940">
@@ -59,8 +59,35 @@
         Memocampus is not a simple bookmark manager. It records the flow of what you visited and when, along with page titles, page metadata, and images or MHTML page snapshots you choose to preserve, storing everything in a local database (Vault) so you can revisit your web memory later.
       </p>
       <p>
-        It works as a combination of a Google Chrome extension and local Windows companion components (Native Messaging Host, Windows Tray app, and a read-only MCP server). Automatic recording never starts silently upon installation; you explicitly start recording in each Chrome profile only after creating or selecting a Vault. Phase 2 (v0.2.0) extends this with per-profile Vault separation and multi-instance MCP management so you can organize your browsing memory and optional AI access cleanly.
+        It works as a combination of a Google Chrome extension for Windows and the Windows app (Native Messaging Host, Windows Tray, and a read-only MCP server). Automatic recording never starts silently upon installation; you explicitly start recording in each Chrome profile only after creating or selecting a Vault. In v0.2.0, per-profile Vault separation lets you keep work and personal browsing records apart, and multi-instance MCP management lets you choose which Vault an AI agent can read—while all browsing records remain under your own control on your PC.
       </p>
+    </section>
+
+    <section class="section" aria-labelledby="whats-new-heading">
+      <h2 id="whats-new-heading">What's New in v0.2.0</h2>
+      <p>
+        v0.2.0 makes it easier to separate work and personal browsing, control what AI agents can access, and manage everything day to day—while keeping your browsing records under your own control.
+      </p>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Separate Vaults for Work &amp; Personal Use</h3>
+          <p>
+            Configure an independent Vault for each Chrome profile to separate browsing records by purpose, such as work and personal use. Built-in conflict prevention stops one Vault from being occupied by multiple profiles at the same time.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Choose Which Vault AI Sees with Multiple MCP Instances</h3>
+          <p>
+            Manage multiple independent MCP server instances from the Windows Tray and select which Vault each instance reads. Per-instance publication approval and Bearer token authentication provide read-only AI access only to the Vaults you explicitly approve.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Improved Windows Tray &amp; Safer Installer</h3>
+          <p>
+            High-DPI display support and clearer status icons make it easier to manage instance status and Windows logon autostart. During uninstallation, managed MCP processes are shut down cooperatively while preserving existing Vaults, encryption keys, profile settings, and MCP settings.
+          </p>
+        </article>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="features-heading">
@@ -90,11 +117,11 @@
     <section class="section" aria-labelledby="vault-heading">
       <h2 id="vault-heading">Local Vault, Per-Chrome-Profile Management &amp; Encryption</h2>
       <p>
-        Memocampus is local-first, and full ownership of recorded data belongs to you. Data is stored not on a developer-operated server, but in a single local SQLite file (local Vault) on your PC whose storage location you manage yourself. <code>%LOCALAPPDATA%\Memocampus\memocampus.sqlite3</code> is only a suggested default path during setup and is never created silently upon installation or startup (you may choose a custom local folder; network drives are blocked and cloud-synced folders require explicit approval).
+        Memocampus is local-first, and your browsing records remain under your own management. Data is stored not on a developer-operated server, but in a single local SQLite file (local Vault) on your own PC whose location you manage yourself. <code>%LOCALAPPDATA%\Memocampus\memocampus.sqlite3</code> is only a suggested default path during setup and is never created silently upon installation or startup (you may choose a custom local folder, while network drives and concurrent writes from multiple PCs over cloud storage are not supported).
       </p>
       <ul>
-        <li><strong>Active Vault per Chrome Profile:</strong> Each Chrome profile configures its own independent Active Vault, and Active Vault settings and recording start states are not shared across profiles. You explicitly create or select a Vault, and Memocampus will never automatically recreate a missing Vault (one Vault file cannot be used simultaneously by multiple Chrome profiles).</li>
-        <li><strong>SQLCipher 4 Encryption:</strong> Newly created encrypted Vaults encrypt the entire SQLite database using SQLCipher 4.</li>
+        <li><strong>Independent Vault per Chrome Profile:</strong> Each Chrome profile configures its own independent Active Vault and recording start state—making it easy to separate work and personal browsing. You explicitly create or select a Vault, and Memocampus will never automatically recreate a missing Vault (conflict prevention keeps one Vault file from being used concurrently by multiple profiles).</li>
+        <li><strong>SQLCipher 4 Encryption (Default):</strong> Newly created encrypted Vaults encrypt the entire SQLite database using SQLCipher 4.</li>
         <li><strong>Windows DPAPI &amp; Recovery Spell:</strong> For daily convenience, the Vault key is cached using user-scoped Windows DPAPI. Recovering or opening the Vault on another environment uses a 43-character Recovery Spell shown once at creation.</li>
         <li><strong>Backup &amp; Restore:</strong> Supports standard and password-protected backups (Argon2id + XChaCha20-Poly1305). Restoring always creates a new Vault file rather than overwriting an existing one.</li>
       </ul>
@@ -127,34 +154,33 @@
     </section>
 
     <section class="section" aria-labelledby="mcp-heading">
-      <h2 id="mcp-heading">Multiple MCP Server Instances &amp; Windows Tray Management</h2>
+      <h2 id="mcp-heading">Multiple MCP Instances &amp; Windows Tray Management</h2>
       <p>
-        While preserving local-first control, Memocampus optionally provides a local, strictly read-only MCP server (<code>memocampus-mcp</code>) that lets compatible AI clients query only the Vault data you have explicitly approved for publication.
+        While keeping your browsing records under local control, Memocampus optionally provides a local, strictly read-only MCP server (<code>memocampus-mcp</code>) that lets compatible AI agents search only the Vaults you have explicitly approved for publication.
       </p>
       <ul>
-        <li><strong>Multiple Instances &amp; Fixed Vault Targets:</strong> You can manage multiple MCP server instances, each configured with its own fixed Vault target (absolute local path). MCP instance targets are completely independent of Chrome profiles' Active Vaults and do <strong>not</strong> follow Active Vault switches automatically.</li>
-        <li><strong>Explicit Per-Instance Approval &amp; Read-Only Access:</strong> Publication approval is granted explicitly per Instance + Vault Target pair (closed by default, revocable at any time; even when multiple instances read the same Vault, each requires its own approval). The MCP server is strictly read-only and never exposes Privacy Gate excluded records, unapproved images, incognito-saved images, original image bytes, image tags, or MHTML pages.</li>
-        <li><strong>stdio, Loopback Streamable HTTP &amp; Local Boundaries:</strong> Supports both <code>stdio</code> and local loopback (<code>127.0.0.1</code>, <code>/mcp</code>) Streamable HTTP. HTTP connections require both publication approval and an instance-specific Bearer token, validate <code>Host</code>, and reject browser <code>Origin</code> headers (no CORS). It is a local loopback service, not a standard internet-facing MCP service.</li>
-        <li><strong>External AI Boundary &amp; Compatibility:</strong> Any data returned to a connected MCP client may be transmitted by that client to external AI providers. Memocampus does not guarantee compatibility with unverified AI clients or absolute security. See the <a href="privacy/#mcp-external-ai">Privacy Policy (MCP and External AI Services)</a> and the <a href="https://github.com/motoki-kentaro/Memocampus/blob/main/docs/mcp-streamable-http.md">MCP Connection Guide</a> for details.</li>
+        <li><strong>Choose Which Vault AI Agents See (Fixed Vault Targets):</strong> Manage multiple independent MCP server instances for different workflows or clients, assigning each instance its own fixed local Vault target. MCP instance targets are completely independent of Chrome profiles' Active Vaults and do <strong>not</strong> follow profile switches automatically.</li>
+        <li><strong>Per-Instance Publication Approval &amp; Read-Only Access:</strong> Publication approval is granted explicitly per Instance + Vault Target pair (closed by default and revocable at any time; even when multiple instances read the same Vault, each requires its own approval). The MCP server is strictly read-only and never exposes Privacy Gate excluded records, unapproved images, incognito-saved images, original image bytes, image tags, or MHTML pages.</li>
+        <li><strong>Per-Instance Bearer Token Auth &amp; Local Listener:</strong> Supports both <code>stdio</code> and local loopback (<code>127.0.0.1</code>, <code>/mcp</code>) Streamable HTTP. HTTP connections require both publication approval and an instance-specific Bearer token, validate <code>Host</code>, and reject browser <code>Origin</code> headers (no CORS). It is a local loopback service, not an internet-facing MCP service.</li>
+        <li><strong>External AI Boundary &amp; Compatibility:</strong> Any data returned to a connected MCP client may be transmitted by that client to external AI providers. Memocampus makes no unconditional guarantee of compatibility with specific AI services or absolute security; check each client's transport and settings before use. See the <a href="privacy/#mcp-external-ai">Privacy Policy (MCP and External AI Services)</a> and the <a href="https://github.com/motoki-kentaro/Memocampus/blob/main/docs/mcp-streamable-http.md">MCP Connection Guide</a> for details.</li>
       </ul>
 
-      <h3>Management with the Windows Tray App</h3>
+      <h3>Windows Tray Improvements &amp; Management</h3>
       <ul>
-        <li><strong>Instance Management &amp; Fixed Vault Target:</strong> Create, edit, and delete multiple MCP instances from the Tray settings dialog, configuring each instance's fixed Vault target, port, and connection settings.</li>
-        <li><strong>Start, Stop, Restart &amp; Autostart:</strong> Start, stop, and restart individual instances or use Start all / Stop all, and configure Windows logon autostart for the Tray as well as per-instance MCP server autostart.</li>
-        <li><strong>Publication Approval &amp; HTTP Token Management:</strong> Review the fixed target and approve or revoke publication in the Access tab; view and copy the loopback endpoint and view, copy, or regenerate instance-specific HTTP Bearer tokens in the Connect tab.</li>
-        <li><strong>Recovery from Abnormal States &amp; Diagnostics:</strong> Supports automatic restart attempts after unexpected crashes (with crash-loop stop protection), manual retry, configuration reload, fail-closed holding on unconfirmed target changes or invalid configuration, and opening the log folder for troubleshooting.</li>
+        <li><strong>High-DPI Support &amp; Clearer Status Icons:</strong> In v0.2.0, the Tray settings window supports high-DPI displays and scrolling, with improved confirmation dialog layout and more easily distinguishable status icon colors.</li>
+        <li><strong>Instance Creation &amp; Runtime Status Management:</strong> Create, edit, and delete multiple MCP instances from the Tray settings dialog, configuring each instance's fixed Vault target, port, and connection settings. Start, stop, or restart individual instances or use Start all / Stop all, with automatic restart attempts after unexpected crashes (with crash-loop stop protection), configuration reload, and quick access to the log folder.</li>
+        <li><strong>Publication Approval, Bearer Tokens &amp; Autostart Management:</strong> Review the fixed target and approve or revoke publication in the Access tab; view, copy, or regenerate the loopback endpoint and instance-specific HTTP Bearer token in the Connect tab; and manage Windows logon autostart for the Tray as well as per-instance autostart.</li>
       </ul>
     </section>
 
     <section id="download-status" class="section" aria-labelledby="status-heading">
       <h2 id="status-heading">Download, Installation &amp; Migration</h2>
       <p>
-        Memocampus <strong>v0.1.0</strong> is currently available. <strong>v0.2.0 is in release preparation</strong> (not yet formally released); Chrome Web Store review completion and GitHub Release publication are not yet confirmed. Check publication status and matching versions via the links below before installing.
+        Memocampus <strong>v0.2.0</strong> requires both the Chrome extension (Chrome Web Store) and the Windows app (GitHub Releases), and <strong>both components must match at v0.2.0</strong>. Check the publication status and versions at the distribution links below before installing.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/memocampus/cdklofjfcjagkaclekmicliailmlnfla">Chrome Web Store (Extension)</a>
-        <a class="btn btn-secondary" href="https://github.com/motoki-kentaro/Memocampus/releases/tag/v0.1.0">GitHub Release (Windows v0.1.0)</a>
+        <a class="btn btn-secondary" href="https://github.com/motoki-kentaro/Memocampus/releases">GitHub Releases (Windows v0.2.0)</a>
       </div>
       <div class="callout callout-warn">
         <p>
@@ -164,43 +190,41 @@
 
       <h3>Installation &amp; Setup Steps</h3>
       <ol>
-        <li><strong>Install Both Components (Use Matching Versions):</strong> Add the Memocampus extension from the Chrome Web Store and download the matching Windows installer (<code>Memocampus-Setup-x64.exe</code>) from <a href="https://github.com/motoki-kentaro/Memocampus/releases">GitHub Releases</a>.</li>
-        <li><strong>Choose a Vault &amp; Start Recording:</strong> Open the Memocampus side panel in your Chrome profile, create or select a Vault, and explicitly start recording (if encrypted, record and confirm your 43-character Recovery Spell).</li>
-        <li><strong>Optionally Configure an MCP Instance in the Tray:</strong> If you want AI client integration, open the Windows Tray app to create an MCP instance and set its fixed Vault target and connection settings.</li>
-        <li><strong>Explicitly Approve Publication &amp; Connect Your AI Client:</strong> Approve publication for that instance in the Tray and configure your AI client using the displayed loopback endpoint and HTTP Bearer token (or <code>stdio</code> arguments). See the <a href="https://github.com/motoki-kentaro/Memocampus/blob/main/docs/mcp-streamable-http.md">MCP Connection Guide</a> for details.</li>
+        <li><strong>Install Both Components at v0.2.0:</strong> Download the v0.2.0 Windows installer (<code>Memocampus-Setup-x64.exe</code>) from <a href="https://github.com/motoki-kentaro/Memocampus/releases">GitHub Releases</a>, verify it against <code>SHA256SUMS.txt</code> in that release, and run it (the installer does not install the extension). Add the Memocampus extension from the Chrome Web Store and confirm its version is also v0.2.0 to match the Windows app.</li>
+        <li><strong>Choose a Vault &amp; Start Recording:</strong> Open the Memocampus side panel in the Chrome profile you want to use, create or select a Vault, and explicitly start recording (if encrypted, record and confirm your 43-character Recovery Spell). Repeat per Chrome profile when separating work and personal use.</li>
+        <li><strong>Optionally Configure an MCP Instance in the Tray:</strong> If you want AI agent integration, open the Windows Tray app to add an MCP instance and save its fixed Vault target and connection settings.</li>
+        <li><strong>Explicitly Approve Publication &amp; Connect Your AI Client:</strong> Approve publication for that instance in the Access tab, start the instance, and configure your AI client using the Connect tab's loopback endpoint and HTTP Bearer token (or <code>stdio</code> arguments). See the <a href="https://github.com/motoki-kentaro/Memocampus/blob/main/docs/mcp-streamable-http.md">MCP Connection Guide</a> for details.</li>
       </ol>
 
       <h3>Migrating from v0.1.0 (Clean Installation)</h3>
       <div class="callout callout-warn">
         <p>
-          <strong>Important Notice for Moving to v0.2.0:</strong> v0.2.0 includes incompatible configuration and connection changes. <strong>In-place upgrades from v0.1.0 are not supported.</strong>
+          <strong>Important Notice for Moving to v0.2.0:</strong> v0.2.0 includes incompatible configuration and connection changes. <strong>In-place upgrades from v0.1.0 are not supported.</strong> Uninstall the old version before performing a clean v0.2.0 installation.
         </p>
       </div>
       <ul>
-        <li><strong>Stop &amp; Uninstall Before Clean Installing:</strong> Close v0.1.0 Tray, Chrome, and any AI client launching an old MCP server, uninstall v0.1.0 from Windows Settings, and then perform a clean installation of v0.2.0.</li>
-        <li><strong>No Automatic Migration of Old Settings:</strong> Legacy profile settings, MCP publication approvals, HTTP tokens, old Tray settings, and AI client configurations are not migrated automatically. Re-select your Vaults per Chrome profile and reconfigure MCP instances, approvals, and AI clients after installing.</li>
-        <li><strong>Do Not Delete Vaults or Encryption Keys:</strong> Uninstalling does not remove Vault files or encryption keys under <code>%LOCALAPPDATA%\Memocampus</code>. Do not delete the entire data directory (if an old <code>tray-settings.json</code> exists, back up or rename only that file before starting v0.2.0 Tray).</li>
+        <li><strong>Stop &amp; Uninstall Before Clean Installing:</strong> Close v0.1.0 Tray, Chrome, and any AI client launching an old MCP server, uninstall v0.1.0 from Windows Settings ("Apps"), and then perform a clean installation of v0.2.0 (the v0.2.0 uninstaller also cooperatively shuts down managed Tray and MCP processes during uninstall).</li>
+        <li><strong>Existing Vaults, Keys &amp; Settings Are Preserved:</strong> Uninstalling preserves existing Vault files, encryption keys, profile settings, MCP settings, backups, and logs under <code>%LOCALAPPDATA%\Memocampus</code>. Do not delete the entire data directory.</li>
+        <li><strong>Handling Old Settings &amp; Reconfiguring:</strong> If an old <code>tray-settings.json</code> exists, back up or rename only that file explicitly before starting v0.2.0 Tray (the old format is not migrated; Tray refuses to load it without overwriting). Old profile settings, publication approvals, HTTP tokens, and AI client configurations are not migrated automatically—never treat an old approval as valid. Re-select your Vaults per Chrome profile and reconfigure MCP instances, approvals, and AI clients after installing.</li>
         <li><strong>Detailed Guide:</strong> Follow the full clean installation and legacy-approval verification steps in the <a href="https://github.com/motoki-kentaro/Memocampus/blob/main/installer/README.md#v020-clean-installation">Installer README (v0.2.0 clean installation)</a>.</li>
       </ul>
 
       <dl class="meta-list">
         <dt>Product Name</dt>
         <dd>Memocampus</dd>
-        <dt>Current Public Release</dt>
-        <dd>v0.1.0 (Available)</dd>
-        <dt>Upcoming Release</dt>
-        <dd>v0.2.0 (In Release Preparation / Pre-release)</dd>
+        <dt>Version</dt>
+        <dd>v0.2.0 (use v0.2.0 of both the Windows app and the Chrome extension)</dd>
         <dt>Chrome Web Store</dt>
         <dd><a href="https://chromewebstore.google.com/detail/memocampus/cdklofjfcjagkaclekmicliailmlnfla">Memocampus — Chrome Web Store</a> (Extension ID: <code>cdklofjfcjagkaclekmicliailmlnfla</code>)</dd>
         <dt>Windows Releases</dt>
-        <dd><a href="https://github.com/motoki-kentaro/Memocampus/releases/tag/v0.1.0">GitHub Release v0.1.0</a> / <a href="https://github.com/motoki-kentaro/Memocampus/releases">All GitHub Releases</a></dd>
+        <dd><a href="https://github.com/motoki-kentaro/Memocampus/releases">GitHub Releases (Memocampus-Setup-x64.exe)</a> (no auto-update)</dd>
         <dt>Supported Environment</dt>
         <dd>
           <ul>
             <li><strong>Windows 11 x64:</strong> Verified</li>
             <li><strong>Windows 10:</strong> Unverified</li>
             <li><strong>Windows Server:</strong> Not supported</li>
-            <li><strong>Browser:</strong> Google Chrome 116 or later (requires local Windows companion components)</li>
+            <li><strong>Browser:</strong> Google Chrome 116 or later on Windows (requires the Windows app; extensions are not available on mobile Chrome)</li>
           </ul>
         </dd>
         <dt>Documentation</dt>
@@ -217,10 +241,10 @@
 
       <h3>Known Limitations</h3>
       <ul>
-        <li><strong>No Concurrent Use of One Vault Across Profiles:</strong> Each Chrome profile configures its own independent Active Vault, and a single Vault file cannot be occupied by multiple Chrome profiles at the same time.</li>
+        <li><strong>No Concurrent Use of One Vault Across Profiles or PCs:</strong> Each Chrome profile configures its own independent Active Vault, and a single Vault file cannot be occupied by multiple Chrome profiles at the same time. Concurrent writes from multiple PCs via cloud storage are also not supported.</li>
         <li><strong>Independent Profiles &amp; MCP Instances:</strong> Chrome profile Active Vaults and MCP instance targets are independent; missing Vaults or unknown approval states are never automatically created or published.</li>
-        <li><strong>Release Preparation Notice:</strong> v0.2.0 is still in release preparation; publication status on distribution channels and compatibility with unverified AI clients are not guaranteed.</li>
-        <li><strong>Platform &amp; Packaging:</strong> Windows 10 is unverified, Windows Server is not supported, the Windows installer is unsigned, and UI languages are limited to Japanese and English.</li>
+        <li><strong>MCP Client Compatibility:</strong> Check each client's transport (Streamable HTTP or stdio) and configuration before use; compatibility with specific AI services is not unconditionally guaranteed.</li>
+        <li><strong>Platform &amp; Packaging:</strong> Windows 10 is unverified, Windows Server is not supported, the Windows installer is unsigned, the Windows app does not auto-update, and UI languages are limited to Japanese and English.</li>
         <li><strong>Older Vault Schemas:</strong> Vaults created by older versions (schema 9 or earlier) cannot be used or converted.</li>
       </ul>
     </section>
