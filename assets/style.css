@@ -395,6 +395,70 @@ main {
   margin-bottom: 0;
 }
 
+/* Related Projects */
+.related-project-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.related-project-logo {
+  max-width: 280px;
+  margin-bottom: 0.35rem;
+}
+
+.related-project-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.related-project-tagline {
+  margin: 0 0 0.75rem;
+  color: var(--text-muted);
+}
+
+.related-project-tagline strong {
+  color: var(--text);
+}
+
+.related-project-note {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.section .related-project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 1rem;
+}
+
+.section .related-project-tags li {
+  margin-bottom: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.15rem 0.65rem;
+}
+
+.related-project-actions {
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .related-project-logo {
+    background-color: #ffffff;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-sm);
+  }
+}
+
 /* Callouts */
 .callout {
   border-left: 4px solid var(--info-border);
@@ -623,6 +687,10 @@ tr:last-child td {
 
   .hero-copy {
     max-width: 360px;
+  }
+
+  .related-project-logo {
+    max-width: 240px;
   }
 
   .hero {
